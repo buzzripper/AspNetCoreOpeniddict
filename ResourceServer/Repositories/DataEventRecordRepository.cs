@@ -16,7 +16,6 @@ public class DataEventRecordRepository : IDataEventRecordRepository
 
     public List<DataEventRecord> GetAll()
     {
-        _logger.LogCritical("Getting a the existing records");
         return _context.DataEventRecords.ToList();
     }
 

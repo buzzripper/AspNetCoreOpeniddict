@@ -12,10 +12,12 @@ namespace ResourceServer.Controllers;
 public class DataEventRecordsController : Controller
 {
     private readonly IDataEventRecordRepository _dataEventRecordRepository;
+    private readonly ILogger<DataEventRecordsController> _logger;
 
-    public DataEventRecordsController(IDataEventRecordRepository dataEventRecordRepository)
+    public DataEventRecordsController(IDataEventRecordRepository dataEventRecordRepository, ILogger<DataEventRecordsController> logger)
     {
         _dataEventRecordRepository = dataEventRecordRepository;
+        _logger = logger;
     }
 
     [EndpointSummary("This is a summary from OpenApi attributes.")]
@@ -25,6 +27,12 @@ public class DataEventRecordsController : Controller
     [HttpGet]
     public IActionResult Get()
     {
+        _logger.LogInformation("User {User} called DataEventRecordsController.Get", User.Identity?.Name ?? "unknown");
+        //foreach (var claim in User.Claims.ToList())
+        //      {
+        //          _logger.LogInformation($"     Claim: {claim.Type} = {claim.Value}");
+        //}
+
         return Ok(_dataEventRecordRepository.GetAll());
     }
 
